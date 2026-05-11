@@ -1,0 +1,24 @@
+<div class="container mt-4 text-center">
+  <h2>Juego de la Memoria</h2>
+  <div class="mb-3">
+    <button class="btn btn-primary mx-2" (click)="iniciarJuego()">INICIAR / REINICIAR</button>
+    <span class="h4 mx-2">Intentos restantes: {{ intentos }}</span>
+  </div>
+
+  <div class="row row-cols-4 g-3" style="max-width: 500px; margin: 0 auto;">
+    @for (carta of cartas; track $index) {
+      <div class="col">
+        <div (click)="voltearCarta(carta)" 
+             class="card d-flex align-items-center justify-content-center border-primary shadow"
+             style="height: 100px; cursor: pointer; font-size: 2rem; background-color: #f8f9fa;">
+          
+          @if (carta.visible || carta.descubierta) {
+            {{ carta.icono }}
+          } @else {
+            ❓
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

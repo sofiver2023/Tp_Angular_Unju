@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h2>Lista de Zapatillas</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Stock</th>
+        <th>Precio</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of zapatillas; track item.modelo) {
+        <tr>
+          <td>{{ item.marca }}</td>
+          <td>{{ item.modelo }}</td>
+          <td>{{ item.stock }}</td>
+          <td>{{ item.precio | currency }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="agregarAlResumen(item)">
+              Agregar
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Resumen de Compra</h2>
+  <ul>
+    @for (compra of resumenCompra; track $index) {
+      <li>{{ compra.marca }} {{ compra.modelo }} - {{ compra.precio | currency }}</li>
+    } @empty {
+      <li>No hay productos en el resumen.</li>
+    }
+  </ul>
+</div>

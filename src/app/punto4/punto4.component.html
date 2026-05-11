@@ -1,0 +1,60 @@
+<div class="container mt-4">
+  <div class="card p-4 shadow">
+    <h2 class="text-primary">Inscripción a Cursos</h2>
+    
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label>DNI:</label>
+        <input type="text" class="form-control" [(ngModel)]="inscripcion.dni">
+      </div>
+      <div class="col-md-6">
+        <label>Curso:</label>
+        <input type="text" class="form-control" [(ngModel)]="inscripcion.curso">
+      </div>
+
+      <div class="col-md-6">
+        <label>Precio:</label>
+        <input type="number" class="form-control" [(ngModel)]="inscripcion.precio" (input)="calcularPrecio()">
+      </div>
+      <div class="col-md-6">
+        <label>Categoría del Alumno:</label>
+        <select class="form-select" [(ngModel)]="inscripcion.categoriaAlumno" (change)="calcularPrecio()">
+          <option value="1">Estudiante (35% OFF)</option>
+          <option value="2">Egresado (50% OFF)</option>
+          <option value="3">Particular</option>
+        </select>
+      </div>
+
+      @if (inscripcion.precio > 0 && inscripcion.categoriaAlumno) {
+        <div class="col-12 mt-3">
+          <label class="alert alert-info w-100 fw-bold">
+            PRECIO TOTAL: {{ precioFinal | currency }}
+          </label>
+        </div>
+      }
+
+      <div class="col-12">
+        <button class="btn btn-success w-100" (click)="registrar()">REGISTRAR</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="table mt-5 table-striped border">
+    <thead class="table-dark">
+      <tr>
+        <th>DNI</th>
+        <th>Curso</th>
+        <th>Total (con Descuento)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of lista; track $index) {
+        <tr>
+          <td>{{ item.dni }}</td>
+          <td>{{ item.curso }}</td>
+          <td>{{ item.total | currency }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

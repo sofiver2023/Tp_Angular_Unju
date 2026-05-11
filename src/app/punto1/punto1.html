@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <!-- Card del Evento -->
+      <div class="card shadow">
+        <!-- Mostramos la imagen del evento actual usando el índice -->
+        <img [src]="eventos[indice].img" class="card-img-top" alt="Imagen del evento" style="height: 300px; object-fit: cover;">
+        
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ eventos[indice].nombre }}</h5>
+          <p class="card-text">{{ eventos[indice].descripcion }}</p>
+          
+          <div class="d-flex justify-content-between mt-4">
+            <!-- Botón para retroceder -->
+            <button (click)="anterior()" class="btn btn-primary" [disabled]="indice === 0">
+              Anterior
+            </button>
+            
+            <!-- Botón para avanzar -->
+            <button (click)="siguiente()" class="btn btn-primary" [disabled]="indice === eventos.length - 1">
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <p class="text-center mt-2 text-muted">Evento {{ indice + 1 }} de {{ eventos.length }}</p>
+    </div>
+  </div>
+</div>
